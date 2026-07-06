@@ -1,0 +1,63 @@
+{
+  "$schema": "https://developers.reddit.com/schema/config-file.v1.json",
+  "name": "faction-feed",
+  "post": {
+    "dir": "dist/client",
+    "entrypoints": {
+      "default": {
+        "entry": "index.html",
+        "height": "tall"
+      }
+    }
+  },
+  "server": {
+    "dir": "dist/server",
+    "entry": "index.cjs"
+  },
+  "permissions": {
+    "redis": true,
+    "reddit": {
+      "enable": true,
+      "scope": "moderator"
+    }
+  },
+  "menu": {
+    "items": [
+      {
+        "label": "Faction Feed: New Game Post",
+        "description": "Create the interactive nation post",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/create-post"
+      },
+      {
+        "label": "Faction Feed: Resolve Cycle Now (demo)",
+        "description": "Lock the current vote and resolve it immediately",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/advance-cycle"
+      },
+      {
+        "label": "Faction Feed: Reset Nation",
+        "description": "Wipe the nation and start over",
+        "location": "subreddit",
+        "forUserType": "moderator",
+        "endpoint": "/internal/menu/reset"
+      }
+    ]
+  },
+  "scheduler": {
+    "tasks": {
+      "cycle-tick": {
+        "endpoint": "/internal/scheduler/cycle-tick",
+        "cron": "0 * * * *"
+      }
+    }
+  },
+  "triggers": {
+    "onAppInstall": "/internal/triggers/on-install"
+  },
+  "dev": {
+    "subreddit": "FactionFeedGame"
+  }
+}

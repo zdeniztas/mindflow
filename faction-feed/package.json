@@ -1,0 +1,30 @@
+{
+  "name": "faction-feed",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "build": "npm run build:client && npm run build:server",
+    "build:client": "vite build --config vite.client.config.ts",
+    "build:server": "vite build --config vite.server.config.ts",
+    "check": "tsc --noEmit",
+    "local": "FEED_LOCAL=1 node dist/server/index.cjs",
+    "deploy": "npm run build && devvit upload",
+    "playtest": "npm run build && devvit playtest"
+  },
+  "dependencies": {
+    "@devvit/web": "0.13.6",
+    "express": "^4.21.2",
+    "react": "^19.2.4",
+    "react-dom": "^19.2.4"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.0",
+    "typescript": "^5.8.3",
+    "vite": "^8.0.0"
+  }
+}
