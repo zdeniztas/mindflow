@@ -13,9 +13,9 @@ function bad(res: Response, status: number, error: string): void {
   res.status(status).json({ error });
 }
 
-const POST_TITLE = `${NATION.emblem} ${NATION.name} — one nation, four factions, steered by this community`;
+const POST_TITLE = `${NATION.emblem} ${NATION.name} — our nation. One decision per cycle. Come vote.`;
 const POST_FALLBACK =
-  'Meridian is a nation run by its community: every cycle, one collective decision. Open this post on new Reddit or the mobile app to vote.';
+  'Meridian is a nation run by this community — one collective decision per cycle. Open this post on new Reddit or the app to vote.';
 
 async function createGamePost(): Promise<{ url: string; permalink: string; id: string }> {
   const { context, reddit } = await import('@devvit/web/server');

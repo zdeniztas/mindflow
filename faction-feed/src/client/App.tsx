@@ -90,7 +90,7 @@ export function App() {
           return { ...s, myVote: i, world: { ...s.world, decision: { ...s.world.decision, tally } } };
         });
         await api.vote(i);
-        if (prev === null) showToast('Vote counted. The cycle resolves on the hour.');
+        if (prev === null) showToast('Counted. Results on the hour.');
         await refresh();
       } catch (e) {
         showToast(e instanceof ApiFailure ? e.message : 'Vote failed — try again.');
@@ -105,7 +105,7 @@ export function App() {
       <div className="shell loading">
         <div className="load-emblem">{NATION.emblem}</div>
         <div className="load-title">{NATION.name.toUpperCase()}</div>
-        <div className="load-sub">{error ?? 'Convening the council…'}</div>
+        <div className="load-sub">{error ?? 'Opening the forum…'}</div>
       </div>
     );
   }
@@ -130,7 +130,7 @@ export function App() {
               {lean.strong ? (
                 <>leaning {leanInfo.icon} <b style={{ color: leanInfo.color }}>{leanInfo.name}</b></>
               ) : (
-                'the blocs stand balanced'
+                'no bloc on top right now'
               )}
             </div>
           </div>

@@ -111,7 +111,7 @@ function updatePolitics(world: WorldState, winner: DecisionOption, recapLines: s
     }
   }
   if (seething.length > 0) {
-    recapLines.push(`🔥 Unrest rises — ${seething.join(' and ')} keep${seething.length === 1 ? 's' : ''} losing.`);
+    recapLines.push(`🔥 ${seething.join(' and ')} keep${seething.length === 1 ? 's' : ''} losing — unrest is climbing.`);
   }
 
   // Balance is soothing: recent wins spread across 3+ blocs cool the streets.
@@ -120,7 +120,7 @@ function updatePolitics(world: WorldState, winner: DecisionOption, recapLines: s
   const distinct = new Set(world.recentWinners.flat());
   if (world.recentWinners.length >= 3 && distinct.size >= 3) {
     world.unrest = clamp(world.unrest - 4, 0, 100);
-    recapLines.push('🕊️ Balanced rule across the blocs eases tensions (unrest −4).');
+    recapLines.push('🕊️ Power is getting shared around (unrest −4).');
   }
 }
 
@@ -137,12 +137,16 @@ function makeNpc(rng: () => number): { name: string; emblem: string } {
 function makeNpcDecision(world: WorldState, cycle: number, rng: () => number): Decision {
   const demand = NPC_DEMANDS[Math.floor(rng() * NPC_DEMANDS.length)]!;
   const npc = makeNpc(rng);
+  const text = demand.text
+    .replaceAll('{npc}', `the ${npc.name}`)
+    // Capitalize "the <rival>" when it opens a sentence.
+    .replace(/(^|[.!?]\s+)the /g, '$1The ');
   return {
     id: `npc-${demand.id}`,
     kind: 'npc',
     badge: `Ultimatum — ${npc.emblem} ${npc.name}`,
     title: demand.title,
-    text: demand.text.replaceAll('{npc}', `the ${npc.name}`),
+    text,
     options: [demand.comply, demand.refuse, demand.counter],
     tally: [0, 0, 0],
     npc,
@@ -156,14 +160,14 @@ function resolveRefusal(world: WorldState, decision: Decision, rng: () => number
   if (world.defense >= threshold) {
     world.defense = clamp(world.defense + 4, 0, 100);
     world.unrest = clamp(world.unrest - 3, 0, 100);
-    recapLines.push(`🛡️ ${npcName} backed down before our watchtowers (defense +4, unrest −3).`);
-    log(world, { cycle: world.cycle, icon: '🛡️', text: `Meridian refused ${npcName} — and the border stayed quiet. The Graywatch walks taller.` });
+    recapLines.push(`🛡️ ${npcName} backed down (defense +4, unrest −3).`);
+    log(world, { cycle: world.cycle, icon: '🛡️', text: `We said no to ${npcName}. The border stayed quiet.` });
   } else {
     world.resources.food = clamp(world.resources.food - 8, 0, 999);
     world.resources.materials = clamp(world.resources.materials - 8, 0, 999);
     world.unrest = clamp(world.unrest + 6, 0, 100);
-    recapLines.push(`💥 ${npcName} answered with a border raid (food −8, materials −8, unrest +6).`);
-    log(world, { cycle: world.cycle, icon: '💥', text: `Raiders of ${npcName} torched two frontier depots after Meridian's refusal.` });
+    recapLines.push(`💥 ${npcName} raided the border (food −8, materials −8, unrest +6).`);
+    log(world, { cycle: world.cycle, icon: '💥', text: `We said no to ${npcName}. Their raiders burned two frontier depots.` });
   }
 }
 
@@ -240,10 +244,10 @@ export function resolveCycle(world: WorldState, now: number): Recap {
     recap = {
       cycle,
       icon: '🪑',
-      headline: 'The forum stood silent — no votes were cast.',
-      lines: ['🔥 Drift breeds distrust (unrest +3).'],
+      headline: 'Nobody voted this cycle.',
+      lines: ['🔥 Unrest +3 — the blocs noticed.'],
     };
-    log(world, { cycle, icon: '🪑', text: 'No one voted. The council chamber echoed, and the blocs drew their own conclusions.' });
+    log(world, { cycle, icon: '🪑', text: 'No one voted. The blocs drew their own conclusions.' });
     if (decision.kind === 'crisis') {
       world.crisisActive = false;
       world.unrest = clamp(world.unrest - 5, 0, 100); // even an unanswered crisis vents some steam

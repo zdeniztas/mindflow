@@ -56,7 +56,7 @@ export function newWorld(now: number): WorldState {
       {
         cycle: 1,
         icon: '🧭',
-        text: 'Meridian convenes. Four factions, one nation — every cycle, the people decide.',
+        text: 'Meridian opens its forum. Four blocs, one nation, one vote at a time.',
       },
     ],
     crisisActive: false,
